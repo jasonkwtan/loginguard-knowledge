@@ -1,4 +1,4 @@
-package migrations
+package database_test
 
 import (
 	"context"
@@ -21,7 +21,7 @@ func TestPostgreSQLSchema(t *testing.T) {
 	}
 	defer pool.Close()
 	for range 2 {
-		if err := Apply(ctx, pool); err != nil {
+		if err := database.InitSchema(ctx, pool); err != nil {
 			t.Fatal(err)
 		}
 	}

@@ -14,7 +14,6 @@ import (
 
 	"github.com/jasonkwtan/runbook-search/backend/internal/database"
 	"github.com/jasonkwtan/runbook-search/backend/internal/httpapi"
-	"github.com/jasonkwtan/runbook-search/backend/migrations"
 )
 
 func main() {
@@ -33,7 +32,7 @@ func run(ctx context.Context) error {
 		return err
 	}
 	defer pool.Close()
-	if err := migrations.Apply(startup, pool); err != nil {
+	if err := database.InitSchema(startup, pool); err != nil {
 		return fmt.Errorf("prepare the runbook schema: %w", err)
 	}
 

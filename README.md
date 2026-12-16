@@ -2,7 +2,7 @@
 
 Runbook Search is a planned internal tool for on-call engineers. Ask a question, get an answer grounded in runbooks your team can read, and follow a citation to the exact revision. If the available documents do not support an answer, the app should say so.
 
-The baseline includes a React landing page, a Go health endpoint, and a PostgreSQL migration for runbooks and their revisions.
+The baseline includes a React landing page, a Go health endpoint, and a PostgreSQL schema for runbooks and their revisions.
 
 ## Getting started
 
@@ -68,7 +68,7 @@ Use `just --list` to see local shortcuts. See [development tooling](docs/develop
 
 ## Architecture
 
-The [React and TypeScript frontend](frontend/) calls the Go API through Vite. The [backend](backend/) exposes aggregate health and denies other requests by default. The Go backend applies the [initial schema](backend/migrations/) to PostgreSQL 17 and can adopt an existing database initialized by the original Flyway migration.
+The [React and TypeScript frontend](frontend/) calls the Go API through Vite. The [backend](backend/) exposes aggregate health and denies other requests by default. On startup, Go runs the embedded [schema.sql](backend/internal/database/schema.sql) against PostgreSQL 17. It creates missing tables and leaves existing tables and data untouched.
 
 ## Project plan
 

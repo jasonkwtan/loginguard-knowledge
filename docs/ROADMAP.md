@@ -12,7 +12,7 @@ The [README](../README.md) describes the current verified baseline. The React an
 | --- | --- |
 | React and TypeScript frontend | Call the Runbook Search API and display results, exact-revision citations, and service status. |
 | Runbook Search in Go | Own the query API, runbook and revision data, document authorization, and the Kafka indexing worker. Keep the query and worker responsibilities distinct while starting with one Go project and one backend deployment. |
-| LoginGuard in Java and Spring Boot | Provide sign-in and session management as a separate service once a cross-service authentication interface is ready. |
+| LoginGuard | Provide sign-in and session management as a separate service once a cross-service authentication interface is ready. |
 
 Keep the first indexing milestone runnable with local identities. At integration, agree on how Go verifies the signed-in identity over a service boundary. Evaluate a session-check endpoint and short-lived signed tokens against the required timing for logout and session revocation. Document what happens when identity verification is unavailable. Runbook Search checks document and execution permissions using the verified identity.
 
@@ -20,7 +20,7 @@ Keep the first indexing milestone runnable with local identities. At integration
 
 | Phase | Build or exercise | Evidence to close the phase |
 | --- | --- | --- |
-| 0 · Port the baseline to Go | Reproduce `GET /api/health` and its default-deny boundary. Verify the existing PostgreSQL schema on a fresh database and an already initialized local database. Adapt backend CI and CodeQL coverage for Go. | The React landing page and existing browser and accessibility checks pass against Go. Local startup and backend CI are repeatable. |
+| 0 · Build the Go baseline | Implement `GET /api/health` and its default-deny boundary. Create the PostgreSQL tables on first startup and verify repeat startup. Run backend CI and CodeQL for Go. | The React landing page and existing browser and accessibility checks pass against Go. Local startup and backend CI are repeatable. |
 | 1 · Kafka indexing and concurrency | In Go, exercise concurrent indexing across runbooks while keeping each runbook’s index at its latest committed revision. Test competing edits, late and duplicate events, consumer restart and replay, deletion, and access revocation using controlled checkpoints. | The first milestone scenario is repeatable. The index converges on the latest committed revision, and a stale event cannot restore deleted content. A revoked reader loses access even while the index lags. |
 | 2 · Compare search and LLM answers | Run direct retrieval and retrieval-augmented answers against the same corpus, access rules, and fixed question set. | Report usable results, exact-revision citation accuracy, claim support, appropriate abstention, access isolation, median and p95 latency, and cost per query. Use the results to decide where generated answers help. |
 | 3 · Evaluate separate deployments | Keep the query API and asynchronous indexer distinct in responsibility. Exercise indexing bursts, a worker restart, and a backfill alongside normal queries. | Record query latency, indexing lag, and recovery time. Split the Go API and worker deployments if isolated failures, separate scaling, or recurring release conflicts show a benefit that outweighs the added operating cost. |

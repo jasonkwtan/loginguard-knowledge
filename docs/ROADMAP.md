@@ -4,15 +4,17 @@ Runbook Search helps on-call engineers find answers in runbooks they can access 
 
 ## Scope and starting point
 
+The two learning goals are Spring Boot microservices and retrieval-augmented generation (RAG). Use Runbook Search to learn how services exchange data and recover from failures, then measure how retrieval quality affects the answers a model can support.
+
 The [project brief](../README.md) defines the first milestone around two teams, two runbooks, and a Spring Boot reader app. Use fixed local identities and permissions for the experiments. Adopt LoginGuard’s tested Spring Boot session integration when it is ready. Runbook Search owns document permissions and, eventually, tool execution permissions.
 
 ## Delivery phases
 
 | Phase | Build or exercise | Evidence to close the phase |
 | --- | --- | --- |
-| 1 · Kafka indexing and concurrency | Define competing-edit and freshness behavior. Exercise late and duplicate events, consumer restart and replay, runbook deletion, and access revocation using controlled checkpoints. | The first milestone scenario is repeatable. The index converges on the latest committed revision, and a stale event cannot restore deleted content. A revoked reader loses access even while the index lags. |
-| 2 · Compare search and LLM answers | Run direct retrieval and retrieval-augmented answers against the same corpus, access rules, and fixed question set. | Report usable results, exact-revision citation accuracy, claim support, appropriate abstention, access isolation, median and p95 latency, and cost per query. Use the results to decide where generated answers help. |
-| 3 · Evaluate separate deployments | Keep the query API and asynchronous indexer distinct in responsibility. Exercise indexing bursts, a worker restart, and a backfill alongside normal queries. | Record query latency, indexing lag, and recovery time. Split deployments if isolated failures, separate scaling, or recurring release conflicts show a benefit that outweighs the added operating cost. |
+| 1 · Spring Boot service boundaries | Start with the Runbook API and PostgreSQL revision writes. Run a separate Spring Boot indexer locally and send committed revision events over Kafka. Define data ownership and the event contract. Exercise retries, duplicate and late events, consumer restart, deletion, and access revocation. | Run the API and indexer independently and repeat the first milestone scenario. The index converges on the latest committed revision, replay preserves deletes, and revoked readers lose access even while the index lags. |
+| 2 · Retrieval and RAG | Establish a keyword-search baseline. Compare chunking and embedding-based retrieval on the same runbooks. Give the model authorized, current passages and have it cite exact revisions or abstain when evidence is insufficient. | Measure whether retrieval finds the expected evidence, then score answer support, citation accuracy, abstention, access isolation, latency, and cost. Compare direct search and generated answers on the same questions. |
+| 3 · Microservice operations | Trace a revision from the API through Kafka to the indexer. Observe API latency, consumer lag, and recovery during indexing bursts, a worker restart, and a backfill. | Demonstrate which requests can continue during an indexer outage and how long recovery takes. Use those measurements to decide how to deploy and scale each component. |
 
 Phase 2 starts with 24 cases across answerable questions, insufficient evidence, superseded instructions, and cross-team or revoked access. Record the expected response, allowed supporting revisions, and any forbidden evidence per case. Treat unauthorized text in a result, citation, or model input as a failed run.
 

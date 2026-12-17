@@ -15,6 +15,14 @@ class RunbookRevisionService {
         this.jdbc = jdbc;
     }
 
+    @Transactional
+    public UUID createRunbook(String title, String body) {
+        var runbookId = UUID.randomUUID();
+        jdbc.update("INSERT INTO runbooks (id, title) VALUES (?, ?)", runbookId, title);
+        insertRevision(runbookId, 1, body);
+        return runbookId;
+    }
+
     /** Appends an edit if the runbook exists and its current revision matches the editor's base. */
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public boolean appendEdit(UUID runbookId, int baseRevision, String body) {
@@ -32,11 +40,15 @@ class RunbookRevisionService {
             return false;
         }
 
+        insertRevision(runbookId, Math.incrementExact(baseRevision), body);
+        return true;
+    }
+
+    private void insertRevision(UUID runbookId, int revision, String body) {
         jdbc.update(
                 "INSERT INTO runbook_revisions (runbook_id, revision, body) VALUES (?, ?, ?)",
                 runbookId,
-                Math.incrementExact(baseRevision),
+                revision,
                 body);
-        return true;
     }
 }

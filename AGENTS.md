@@ -1,6 +1,6 @@
 # Working on Runbook Search
 
-Work from the repository root. Use Bash in WSL on Windows and the local shell on macOS or Linux. Use the [README](README.md) for setup and the [roadmap](docs/ROADMAP.md) for scope and acceptance scenarios.
+Work from the repository root in WSL Bash. Use the [README](README.md) for setup and the [roadmap](docs/ROADMAP.md) for scope and acceptance scenarios.
 
 ## Project rules
 

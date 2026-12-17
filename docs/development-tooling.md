@@ -1,6 +1,6 @@
 # Runbook Search development tooling
 
-The [README](../README.md#development) describes the local checks. The locked Java and Node toolchains, Maven Wrapper, and npm lockfile are shared by contributors and CI.
+The [README](../README.md#development) describes the WSL checks. The locked Java and Node toolchains, Maven Wrapper, and npm lockfile are shared by contributors and CI.
 
 | Area | Local command or workflow | Coverage |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ mise exec -- ./backend/mvnw -f backend/pom.xml spotless:apply
 mise exec -- npm --prefix frontend run format
 ```
 
-To enable the local Git checks, install [pre-commit](https://pre-commit.com/#installation) in your development environment, then run the following commands. The hooks check YAML and leftover merge conflict markers.
+To enable the local Git checks, install [pre-commit](https://pre-commit.com/#installation) in WSL, then run the following commands. The hooks check YAML and leftover merge conflict markers.
 
 ```bash
 pre-commit install

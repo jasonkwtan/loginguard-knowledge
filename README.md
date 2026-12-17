@@ -6,7 +6,7 @@ The baseline includes a React landing page, a Spring Boot health endpoint, and a
 
 ## Getting started
 
-The local baseline runs a React landing page, a Spring Boot API, and PostgreSQL. Use Git, mise, direnv, just, and Docker Compose. On Windows, run these tools in WSL.
+The local baseline runs a React landing page, a Spring Boot API, and PostgreSQL. Use Bash in WSL with Git, mise, direnv, and Docker Compose.
 
 Clone the repository, install the locked Java and Node.js versions, and create a local configuration file.
 

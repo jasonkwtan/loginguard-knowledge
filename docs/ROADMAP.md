@@ -26,7 +26,7 @@ Phase 2 starts with 24 cases across answerable questions, insufficient evidence,
 | The runbook is deleted | Withhold its content as soon as the deletion is visible to the reader app. Once indexing catches up, replay must leave the runbook absent. |
 | The available evidence is insufficient | Say so. Direct search can still show relevant authorized results, and generated answers should abstain from unsupported claims. |
 
-Use authoritative permission and revision checks before returning evidence or adding it to a model prompt. Record how concurrent edits are accepted or rejected at the source and how the tests determine which revisions actually committed.
+Use authoritative permission and revision checks before returning evidence or adding it to a model prompt. An edit supplies the revision it started from. The source locks the runbook and appends the next revision only if that starting revision is still current. An editor whose write is rejected reloads before retrying. Tests read committed revision rows to establish the accepted order.
 
 ## First milestone acceptance scenario
 
